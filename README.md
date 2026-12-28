@@ -1,16 +1,16 @@
-# ru-os
+# ruplayer-os
 
-把無損音樂逐位元不變地送到 USB DAC 的播放系統。分成三個部分，各自獨立製作，只靠固定的協定合作。
+把無損音樂逐位元不變地送到 USB DAC 的播放系統。分成三個專案，各自獨立製作，只靠固定的協定合作。
 
-這裡是公開的技術文檔。三個部分的程式碼不公開。
+這裡是公開的技術文檔。三個專案的程式碼不公開。
 
-## 三個部分
+## 三個專案
 
-| 部分 | 做什麼 | 在哪裡執行 |
+| 專案 | 做什麼 | 在哪裡執行 |
 |---|---|---|
-| **Ruplayer** | 播放器：找歌、清單、佇列、控制 | 主電腦，Windows 原生視窗程式 |
-| [**Transport OS**](docs/transport-os.md) | 播放端：取得歌曲、整首解碼、換歌，把整首歌送出去 | 目前是主電腦裡的虛擬機 |
-| [**DAC OS**](docs/dac-os.md) | 輸出：收下整首歌，核對後經 USB 播放 | 接 DAC 的那台電腦，從隨身碟開機 |
+| **ruplayer-controller** | **播放器** Ruplayer：找歌、清單、佇列、控制 | 主電腦，Windows 原生視窗程式 |
+| [**ruplayer-server**](docs/transport-os.md) | **播放端** Transport OS：取得歌曲、整首解碼、換歌，把整首歌送出去 | 目前是主電腦裡的虛擬機 |
+| [**ruplayer-renderer**](docs/dac-os.md) | **輸出端** DAC OS：收下整首歌，核對後經 USB 播放 | 接 DAC 的那台電腦，從隨身碟開機 |
 
 Transport OS 和 DAC OS 都是只做一件事的極簡 Linux。整個系統是一個 UEFI 開機檔，開機後全部在記憶體裡執行。它們的設計、取捨與實測數字在各自的文件：[Transport OS](docs/transport-os.md)、[DAC OS](docs/dac-os.md)。
 
@@ -20,12 +20,12 @@ Transport OS 和 DAC OS 都是只做一件事的極簡 Linux。整個系統是�
 flowchart LR
     S(["串流服務"])
     subgraph PC["主電腦（Windows）"]
-        R["Ruplayer<br/>找歌、佇列、控制"]
-        O["Transport OS（虛擬機）<br/>取得歌曲、解碼、換歌"]
+        R["ruplayer-controller<br/>找歌、佇列、控制"]
+        O["ruplayer-server<br/>Transport OS（虛擬機）<br/>取得歌曲、解碼、換歌"]
         E["Windows 版播放端"]
     end
     subgraph DP["DAC 電腦"]
-        D["DAC OS<br/>收完、核對、播放"]
+        D["ruplayer-renderer<br/>DAC OS<br/>收完、核對、播放"]
     end
     A(["USB DAC"])
     S -->|"目錄、清單"| R

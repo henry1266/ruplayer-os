@@ -1,6 +1,6 @@
 # Transport OS
 
-[ru-os](../README.md) 的播放端自己的系統：取得歌曲、整首解碼、換歌，再把整首歌送到 DAC 電腦。
+[ruplayer-os](../README.md) 的播放端自己的系統，專案名稱是 `ruplayer-server`。它取得歌曲、整首解碼、換歌，再把整首歌送到 DAC 電腦。
 
 音響裡讀取音樂、把數位訊號送給 DAC 的那台叫 transport（數位轉盤）。這個系統做的就是這件事。
 

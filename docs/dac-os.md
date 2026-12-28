@@ -1,6 +1,6 @@
 # DAC OS
 
-[ru-os](../README.md) 的輸出端。它讓接 DAC 的電腦只做兩件事：把網路收到的整首歌經 USB 送到 DAC，以及 SSH 登入。
+[ruplayer-os](../README.md) 的輸出端，專案名稱是 `ruplayer-renderer`。它讓接 DAC 的電腦只做兩件事：把網路收到的整首歌經 USB 送到 DAC，以及 SSH 登入。
 
 這份文件說明 2026-12-28 的版本。數字都是量到的，還沒驗證的列在[最後](#還沒驗證的與限制)。
 
