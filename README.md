@@ -9,10 +9,10 @@
 | 部分 | 做什麼 | 在哪裡執行 |
 |---|---|---|
 | **Ruplayer** | 播放器：找歌、清單、佇列、控制 | 主電腦，Windows 原生視窗程式 |
-| **Transport OS** | 播放端：取得歌曲、整首解碼、換歌，把整首歌送出去 | 目前是主電腦裡的虛擬機 |
-| **DAC OS** | 輸出：收下整首歌，核對後經 USB 播放 | 接 DAC 的那台電腦，從隨身碟開機 |
+| [**Transport OS**](docs/transport-os.md) | 播放端：取得歌曲、整首解碼、換歌，把整首歌送出去 | 目前是主電腦裡的虛擬機 |
+| [**DAC OS**](docs/dac-os.md) | 輸出：收下整首歌，核對後經 USB 播放 | 接 DAC 的那台電腦，從隨身碟開機 |
 
-Transport OS 和 DAC OS 都是只做一件事的極簡 Linux。整個系統是一個 UEFI 開機檔，開機後全部在記憶體裡執行。
+Transport OS 和 DAC OS 都是只做一件事的極簡 Linux。整個系統是一個 UEFI 開機檔，開機後全部在記憶體裡執行。它們的設計、取捨與實測數字在各自的文件：[Transport OS](docs/transport-os.md)、[DAC OS](docs/dac-os.md)。
 
 播放端另有 Windows 版，和 Transport OS 裡的是同一份程式，由使用者選擇用哪一個。
 
@@ -59,7 +59,7 @@ flowchart LR
 - **USB 一次只排一包（1×1）。** DAC 最新回報的速率用在下一包。
 - **DAC OS 只做兩件事**：收歌播放、SSH 登入。沒有安裝、更新、紀錄檔或音量功能。
 - **播放端自己運作。** 取得歌曲與更新登入都由它自己進行，不靠播放器。
-- **兩個系統各自獨立。** 各用各的核心設定、Linux 與建置環境，只有兩台電腦之間的協定相同。
+- **兩個系統各自獨立。** 各用各的 Linux、設定與建置環境，只有兩台電腦之間的協定相同。
 
 ## 程式之間怎麼溝通
 
@@ -70,12 +70,12 @@ flowchart LR
 | 播放端 | DAC 電腦 | TCP 送歌與指令，UDP 尋找 DAC 電腦 | 只認一把配對金鑰 |
 | Windows 版播放端 | 接在主電腦的 DAC | 共用記憶體，以 WASAPI 獨佔輸出 | 只有同一台電腦 |
 
-- 播放端和 DAC 電腦之間的協定有版本編號，兩邊不同就不播放。
+- 播放端和 DAC 電腦之間的協定有版本編號，協定版本不同就不播放。
 - 配對用來防止誤連。傳輸的內容沒有加密，只適合在自己的網路裡使用。
 
 ## 使用的技術
 
-- 程式：Rust。Ruplayer 的介面使用 [Slint](https://slint.dev)。
+- 程式：Rust；播放核心的小迴圈是 C。Ruplayer 的介面使用 [Slint](https://slint.dev)。
 - 兩個系統：Linux 7.3.11、[Buildroot](https://buildroot.org) 2026.11、BusyBox、Dropbear。
 
 Ruplayer 的前身改自 [tzungli/roop2](https://github.com/tzungli/roop2)（MIT 授權）。
